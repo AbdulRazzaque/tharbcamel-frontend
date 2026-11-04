@@ -37,7 +37,7 @@ function TharbProjectGR(props) {
     const [comment,setComment]=React.useState("")
 
     const [reportNumber,setReportNumber]=React.useState("")
-    const [orderBatch,setOrderBatch]=React.useState("P1")
+    const [orderBatch,setOrderBatch]=React.useState("SEP1")
     const [workOrderDate,setWorkOrderDate]=React.useState("")
     const [mainDate,setMainDate]=React.useState("")
     //for single state storage for batch
@@ -69,7 +69,7 @@ function TharbProjectGR(props) {
             let editdetail = props.location.state;
             setReportNumber(`${editdetail.reportNumber.initials}-${editdetail.reportNumber.incrementalValue}`)
             setWorkOrderDate(editdetail.workOrder.initials)
-            setOrderBatch(`P${editdetail.workOrder.incrementalValue}`)
+            setOrderBatch(`SEP${editdetail.workOrder.incrementalValue}`)
             setMainDate(editdetail.mainDate)
             setValue("ownerName",editdetail.ownerName)
             setValue("requesterName",editdetail.requesterName)
@@ -98,7 +98,7 @@ function TharbProjectGR(props) {
                     setReportNumber(`${res.data.result.reportNumber.initials}-${newIncrementalValue}`)
                     let workNewIncrementalValue=res.data.result.workOrder.incrementalValue;
                     workNewIncrementalValue = workNewIncrementalValue+1
-                    setOrderBatch(`P${workNewIncrementalValue}`)
+                    setOrderBatch(`SEP${workNewIncrementalValue}`)
                     setSingleReportData(res.data.result)
                 }
                 
@@ -288,8 +288,8 @@ function TharbProjectGR(props) {
     //form on submit
     const onSubmit = (data)=>{
         //console.log(data)
-        console.log(parseInt(orderBatch.split("P")[1]))
-        let newOrderNumber = parseInt(orderBatch.split("P")[1])
+        let newOrderNumber = parseInt(orderBatch.replace(/^[^\d]+/, ''))
+        console.log(newOrderNumber)
         if(isNaN(newOrderNumber)){
             //error condition
         }else{
@@ -321,7 +321,7 @@ function TharbProjectGR(props) {
                     if(res.data.msg==="success"){
                         setMessage({type:"success",message:"Report Saved Successfully"})
                         if(download){
-                            props.history.push("/reportproject",{noBlood,negative,pending,positive,suspect,comment,reportNumber,workOrderDate,mainDate,sampleQuantity:data.sampleQuantity,ownerName:data.ownerName,workOrder:`${workOrderDate}-P${newOrderNumber}`})
+                            props.history.push("/reportproject",{noBlood,negative,pending,positive,suspect,comment,reportNumber,workOrderDate,mainDate,sampleQuantity:data.sampleQuantity,ownerName:data.ownerName,workOrder:`${workOrderDate}-SEP${newOrderNumber}`})
                         }else{
                             window.location.reload(false);
                         }
@@ -342,7 +342,7 @@ function TharbProjectGR(props) {
                     if(res.data.msg==="success"){
                         setMessage({type:"success",message:"Report Saved Successfully"})
                         if(download){
-                            props.history.push("/reportproject",{noBlood,negative,pending,positive,suspect,comment,reportNumber,workOrderDate,mainDate,sampleQuantity:data.sampleQuantity,ownerName:data.ownerName,workOrder:`${workOrderDate}-P${newOrderNumber}`})
+                            props.history.push("/reportproject",{noBlood,negative,pending,positive,suspect,comment,reportNumber,workOrderDate,mainDate,sampleQuantity:data.sampleQuantity,ownerName:data.ownerName,workOrder:`${workOrderDate}-SEP${newOrderNumber}`})
                         }else{
                             window.location.reload(false);
                         }
@@ -490,6 +490,18 @@ function TharbProjectGR(props) {
 
                 </div>
                 <div className="col-7 batch-child">
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "15px", position: "sticky", top: "0", zIndex: 10, backgroundColor: "#fff", padding: "10px 0" }}>
+                        <h4 style={{ margin: 0, color: "#464646" }}>Batches Added ({batchArray.length})</h4>
+                        <Button 
+                            onClick={()=>createReport()} 
+                            variant="contained" 
+                            color="primary"
+                            disabled={batchArray.length === 0}
+                            endIcon={<NoteAddIcon sx={{ marginLeft: 1 }} />}
+                        >
+                            Create Report
+                        </Button>
+                    </div>
                 {batchArray.length>0?<table className="ui celled table">
                 <thead>
                     <tr><th>Sr No</th>
@@ -1007,15 +1019,7 @@ function TharbProjectGR(props) {
 
 
         </section>
-        <div style={{position:"fixed",bottom:"5%",right:"5%"}}>
-              <Tooltip title="Create Report">
-              <Fab onClick={()=>createReport()}
-               variant="extended" color="primary" aria-label="add">
-              Create Report
-                <NoteAddIcon  sx={{ marginLeft:1,fontSize:"1.2em"}} />  
-              </Fab>
-              </Tooltip>
-        </div>
+        
         </form>
     </div>
   )
