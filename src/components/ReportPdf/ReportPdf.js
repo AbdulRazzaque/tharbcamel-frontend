@@ -79,7 +79,7 @@ function ReportPdf(props) {
 
             <section className="container-fourth">
                 <h1>نتائج الفحص</h1>
-                <h2 className='text-center my-4 '>Test Results</h2>         h
+                <h2 className='text-center my-4 '>Test Results</h2>
                 <div className="row  mx-auto justify-content-center">
                     <div className="col-2 heading">
                         <h2>Negative</h2>
