@@ -1,39 +1,50 @@
+.report-pdf-2 {
+    padding: 2% 2% 2% 2%;
 
-.report-pdf-2{
-    padding:2% 2% 2% 2%;
-    h1,h2,h3,h4,h5,p,span{
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    p,
+    span {
         // font-family: 'Amiri Quran', serif !important;
         // font-family: 'Mirza', cursive !important;
         // font-family: 'Markazi Text', serif;
         font-family: 'Mirza', cursive !important;
-        
+
     }
-    .right{
+
+    .right {
         text-align: right;
         font-size: 1.8em;
     }
-    .container-first{
-        img{
+
+    .container-first {
+        img {
             width: 50%;
         }
 
-        .cont-2{
+        .cont-2 {
             text-align: center;
-            h2{
+
+            h2 {
                 text-decoration: underline;
                 font-size: 2em;
             }
         }
-        .cont-3{
+
+        .cont-3 {
             text-align: right;
-            h3{
+
+            h3 {
                 font-size: 1.9em;
                 font-weight: 500;
             }
         }
     }
 
-    .report-number-parent{
+    .report-number-parent {
         //border: 2px solid #ccc;
         // margin: 2% 0 !important;
         position: relative;
@@ -41,156 +52,174 @@
         border-radius: 5px;
         width: 50%;
         font-size: initial;
-        .report-number-child{
-            .value{
-            border: 2px solid black;
-            padding: 2%;
-            font-size: 1.5em;
-            font-weight: bold;
+
+        .report-number-child {
+            .value {
+                border: 2px solid black;
+                padding: 2%;
+                font-size: 1.5em;
+                font-weight: bold;
             }
-            .key{
-            border: 2px solid black;
-            padding: 2%;
-            font-size: 1.5em;
+
+            .key {
+                border: 2px solid black;
+                padding: 2%;
+                font-size: 1.5em;
             }
         }
     }
 
-    .container-second{
+    .container-second {
         text-align: right;
-        .bold-text{
+
+        .bold-text {
             font-weight: bold;
-            
+
         }
-        p{
+
+        p {
             font-size: 2em;
             margin: 0 !important;
         }
     }
 
-    .container-fourth{
+    .container-fourth {
         margin-top: 41px !important;
-        h1{
+
+        h1 {
             text-align: center;
             font-size: 3em;
         }
-        .row{
+
+        .row {
             text-align: center;
-            .col-2{
+
+            .col-2 {
                 border: 1px solid black;
             }
-            .heading{
+
+            .heading {
                 padding: 1%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                h2 {
+                    font-size: 1.45rem;
+                    margin: 0;
+                }
             }
-            .heading-value{
+
+            .heading-value {
                 background-color: #f7f7f7;
                 padding: 1%;
             }
         }
     }
 
-    .container-fifth{
+    .container-fifth {
         text-align: center;
-        .col-key{
+
+        .col-key {
             border: 1px solid black;
             padding: 10px;
-            h3{
+
+            h3 {
                 font-size: 100%;
             }
         }
-        .col-value{
+
+        .col-value {
             border: 1px solid black;
             margin: 1% 0;
-            padding:4px;
+            padding: 4px;
             font-weight: bold;
             font-size: 100%;
         }
     }
 
-    .container-sixth{
+    .container-sixth {
         text-align: right;
         font-size: 20px;
-        .large-cont{
+
+        .large-cont {
             border: 2px solid black;
             padding: 1%;
         }
     }
+
     footer {
         font-size: 15px;
         display: flex;
         justify-content: center;
         align-items: center;
         font-weight: bold;
-      }
-      
-      @page {
-        size: A4;
-        margin: 11mm 17mm 17mm 17mm;
-      }
-      
-      @media print {
-        
-     
-         
+    }
+
+    @media print {
+
+
+
         footer {
-          position: fixed;
-          p{
-            text-align: center !important;
+            position: fixed;
+
+            p {
+                text-align: center !important;
+            }
+
+            bottom: 0;
         }
-          bottom: 0;
+
+        .content-block,
+        p {
+            page-break-inside: avoid;
         }
-      
-        .content-block, p {
-          page-break-inside: avoid;
-        }
-      
-        html, body {
-          width: 210mm;
-          height: 297mm;
-        }
-        .negative1{
+
+        .negative1 {
             color: green !important;
         }
-        .positive1{
+
+        .positive1 {
             color: red !important;
         }
-        .suspect{
+
+        .suspect {
             color: orange !important;
         }
-      
-      }
-     
+
+    }
+
     // footer {
     //     font-size: 15px;
     //     text-align: center;
     //     padding-right: 10px;
     //   }
-      
+
     //   @page {
     //     size: letter;
     //     margin: .5in;
     // }
-    
+
     // @media print {
     //     table.paging thead td, table.paging tfoot td {
     //         height: .5in;
     //     }
     // }
-    
+
     // header, footer {
     //     width: 100%; height: .5in;
     // }
-    
+
     // header {
     //     position: absolute;
     //     top: 0;
     // }
-    
+
     // @media print {
     //     header, footer {
     //         position: fixed;
     //     }
-        
+
     //     footer {
     //         bottom: 0;
     //     }
@@ -200,63 +229,76 @@
 
 
 
-.border-head{
-    div{
+.border-head {
+    div {
         border: 2px solid black;
         text-align: center;
         padding: 5px;
     }
 }
-.report-pdf{
+
+.report-pdf {
     font-size: 1.2em;
 }
-.center-div{
+
+.center-div {
     margin: 2% 5% !important;
     text-align: center;
-    h1{
+
+    h1 {
         padding: 2% 0;
         font-size: 3em;
     }
-    .table-head{
+
+    .table-head {
         border-radius: 2px;
         padding: 1%;
-        .table-child{
-        border: 2px solid black;
-        padding: 1%;
-        
+
+        .table-child {
+            border: 2px solid black;
+            padding: 1%;
+
         }
-        p{
+
+        p {
             font-size: 1.2em;
             background-color: #f7f7f7;
             padding: 5px;
         }
     }
 }
-.dark-border{
+
+.dark-border {
     border: 1px solid black !important;
     text-align: center !important;
     font-size: 19px;
 }
+
 .dark-border th,
 .dark-border td {
-  border: 1px solid #000; /* Customize the border style for table cells as needed */
+    border: 1px solid #000;
+    /* Customize the border style for table cells as needed */
 }
-.right-text{
+
+.right-text {
     font-weight: bold !important;
     font-size: 1.2em;
 }
 
-.bottom-right-div{
+.bottom-right-div {
     text-align: right;
-    h1{
+
+    h1 {
         border: 1px solid black;
         padding: 1%;
     }
 }
-.myclass{
+
+.myclass {
     font-size: 2em !important;
 }
-.Mudir{
+
+.Mudir {
     font-weight: bold;
     display: flex;
     font-size: 20px;
@@ -265,9 +307,11 @@
     left: 57px;
 
 }
-.mainDate{
+
+.mainDate {
     font-weight: bold;
 }
+
 // .bewasati::after{
 //     content: ":";
 //     width: 20px;
@@ -278,37 +322,195 @@
 // tr{
 //     font-size: 19px;
 // }
-.mysapn{
+.mysapn {
     font-size: 1.4em;
-     margin: 0 !important;
+    margin: 0 !important;
 }
-.second-col{
+
+.second-col {
     margin-top: 163px;
 }
+
 // .tashgili{
 //     font-size: 2em;
 //     box-sizing: border-box;
 // }
-.colfive{
+.colfive {
     position: relative;
     left: 68px;
 }
-.tfasil{
+
+.tfasil {
     margin: 0 !important;
 }
-.note{
+
+.note {
     // margin-bottom: 0;
     font-size: 22px;
 }
-.negative1{
+
+.negative1 {
     color: green !important;
 }
-.positive1{
+
+.positive1 {
     color: red !important;
 }
-.suspect{
+
+.suspect {
     color: orange !important;
 }
-.pending{
-    color:rgb(236, 240, 18) !important;
+
+.pending {
+    color: rgb(236, 240, 18) !important;
+}
+
+.new-report-header {
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: flex-start;
+
+    .new-header-table {
+        width: 100% !important;
+        margin: 0 !important;
+        border-collapse: collapse;
+        font-size: 20px !important;
+
+        td {
+            padding: 0.55em 0.78571429em;
+            color: #000;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+
+        .label-en {
+            width: 28%;
+            text-align: left !important;
+            border-right: none !important;
+        }
+
+        .label-ar {
+            width: 24%;
+            text-align: right !important;
+            border-left: none !important;
+        }
+
+        .header-value {
+            width: 55%;
+            text-align: center !important;
+        }
+    }
+}
+
+.new-report-footer {
+    margin-top: 24px;
+    color: #000;
+    font-size: 17px;
+    line-height: 1.5;
+
+    .footer-block {
+        text-align: left;
+        margin-bottom: 14px;
+    }
+
+    .footer-notes-title {
+        font-weight: bold;
+        margin-bottom: 2px;
+    }
+
+    .footer-notes-ar {
+        text-align: right;
+        line-height: 1.6;
+        margin-bottom: 8px;
+    }
+
+    .footer-bottom-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: normal;
+        padding-top: 8px;
+    }
+}
+
+.repeating-page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #000;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: normal;
+    padding-top: 16px;
+}
+
+@page {
+    size: A4;
+    margin: 11mm 17mm 22mm 17mm;
+
+    @bottom-left {
+        content: "MCB-FM-02-11";
+        font-family: Lato, 'Helvetica Neue', Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: normal;
+        color: #000;
+        vertical-align: top;
+        padding-top: 6px;
+    }
+
+
+
+    @bottom-right {
+        content: "Revision No. 01";
+        font-family: Lato, 'Helvetica Neue', Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: normal;
+        color: #000;
+        vertical-align: top;
+        padding-top: 6px;
+    }
+}
+
+@media print {
+
+    html,
+    body {
+        height: auto !important;
+    }
+
+    .repeating-page-footer {
+        display: none;
+    }
+}
+
+.end-test {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    margin: 20px 0;
+    font-weight: bold;
+    color: #000;
+}
+
+.end-test::before,
+.end-test::after {
+    content: "";
+    flex: 1;
+    border-top: 2px solid #000;
+}
+
+.signature-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+}
+
+.signature-box {
+    width: 40%;
+    text-align: center;
+    border-top: 1px solid #000;
+    padding-top: 8px;
+    font-size: 22px;
+    font-weight: bold;
 }
