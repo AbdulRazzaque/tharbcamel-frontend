@@ -1,21 +1,22 @@
 {
   "files": {
-    "main.css": "/static/css/main.e8558ccf.chunk.css",
-    "main.js": "/static/js/main.ddcfb593.chunk.js",
-    "main.js.map": "/static/js/main.ddcfb593.chunk.js.map",
+    "main.css": "/static/css/main.26bfe407.chunk.css",
+    "main.js": "/static/js/main.afec8f10.chunk.js",
+    "main.js.map": "/static/js/main.afec8f10.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.3eb803d4.js",
     "runtime-main.js.map": "/static/js/runtime-main.3eb803d4.js.map",
     "static/js/2.2e3ccaaf.chunk.js": "/static/js/2.2e3ccaaf.chunk.js",
     "static/js/2.2e3ccaaf.chunk.js.map": "/static/js/2.2e3ccaaf.chunk.js.map",
     "index.html": "/index.html",
-    "static/css/main.e8558ccf.chunk.css.map": "/static/css/main.e8558ccf.chunk.css.map",
+    "static/css/main.26bfe407.chunk.css.map": "/static/css/main.26bfe407.chunk.css.map",
     "static/js/2.2e3ccaaf.chunk.js.LICENSE.txt": "/static/js/2.2e3ccaaf.chunk.js.LICENSE.txt",
+    "static/media/labManagersign.44345649.png": "/static/media/labManagersign.44345649.png",
     "static/media/Home.scss": "/static/media/tharbback.81a2b294.png"
   },
   "entrypoints": [
     "static/js/runtime-main.3eb803d4.js",
     "static/js/2.2e3ccaaf.chunk.js",
-    "static/css/main.e8558ccf.chunk.css",
-    "static/js/main.ddcfb593.chunk.js"
+    "static/css/main.26bfe407.chunk.css",
+    "static/js/main.afec8f10.chunk.js"
   ]
 }

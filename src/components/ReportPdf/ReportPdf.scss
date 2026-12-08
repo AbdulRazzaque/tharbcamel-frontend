@@ -1,5 +1,11 @@
 .report-pdf-2 {
-    padding: 2% 2% 2% 2%;
+    padding: 1% 2%;
+
+    h1.text-center {
+        margin-top: 0;
+        margin-bottom: 8px;
+        font-size: 2.1rem;
+    }
 
     h1,
     h2,
@@ -17,7 +23,9 @@
 
     .right {
         text-align: right;
-        font-size: 1.8em;
+        font-size: 1.55em;
+        margin-top: 10px;
+        margin-bottom: 6px;
     }
 
     .container-first {
@@ -84,11 +92,19 @@
     }
 
     .container-fourth {
-        margin-top: 41px !important;
+        margin-top: 14px !important;
 
         h1 {
             text-align: center;
-            font-size: 3em;
+            font-size: 2.2em;
+            margin-top: 0;
+            margin-bottom: 2px;
+        }
+
+        >h2 {
+            margin-top: 2px !important;
+            margin-bottom: 8px !important;
+            font-size: 1.65rem;
         }
 
         .row {
@@ -99,20 +115,25 @@
             }
 
             .heading {
-                padding: 1%;
+                padding: 5px 8px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
 
                 h2 {
-                    font-size: 1.45rem;
+                    font-size: 1.35rem;
                     margin: 0;
                 }
             }
 
             .heading-value {
                 background-color: #f7f7f7;
-                padding: 1%;
+                padding: 5px 8px;
+
+                h2 {
+                    font-size: 1.45rem;
+                    margin: 0;
+                }
             }
         }
     }
@@ -271,12 +292,14 @@
 .dark-border {
     border: 1px solid black !important;
     text-align: center !important;
-    font-size: 19px;
+    font-size: 17px;
+    margin: 6px 0 10px 0 !important;
 }
 
 .dark-border th,
 .dark-border td {
     border: 1px solid #000;
+    padding: 0.45em 0.65em !important;
     /* Customize the border style for table cells as needed */
 }
 
@@ -341,7 +364,8 @@
 }
 
 .tfasil {
-    margin: 0 !important;
+    margin: 4px 0 !important;
+    font-size: 2rem;
 }
 
 .note {
@@ -366,7 +390,7 @@
 }
 
 .new-report-header {
-    margin-bottom: 16px;
+    margin-bottom: 10px;
     display: flex;
     justify-content: flex-start;
 
@@ -374,10 +398,10 @@
         width: 100% !important;
         margin: 0 !important;
         border-collapse: collapse;
-        font-size: 20px !important;
+        font-size: 17px !important;
 
         td {
-            padding: 0.55em 0.78571429em;
+            padding: 0.35em 0.75em !important;
             color: #000;
             font-weight: bold;
             vertical-align: middle;
@@ -399,18 +423,25 @@
             width: 55%;
             text-align: center !important;
         }
+
+        .header-value.Owner {
+            font-size: x-large !important;
+            font-weight: bold !important;
+        }
     }
 }
 
 .new-report-footer {
-    margin-top: 24px;
+    margin-top: 10px;
     color: #000;
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.38;
 
     .footer-block {
         text-align: left;
-        margin-bottom: 14px;
+        margin-bottom: 8px;
+        page-break-inside: avoid;
+        break-inside: avoid;
     }
 
     .footer-notes-title {
@@ -420,8 +451,10 @@
 
     .footer-notes-ar {
         text-align: right;
-        line-height: 1.6;
-        margin-bottom: 8px;
+        line-height: 1.45;
+        margin-bottom: 6px;
+        page-break-inside: avoid;
+        break-inside: avoid;
     }
 
     .footer-bottom-bar {
@@ -446,7 +479,7 @@
 
 @page {
     size: A4;
-    margin: 11mm 17mm 22mm 17mm;
+    margin: 9mm 15mm 18mm 15mm;
 
     @bottom-left {
         content: "MCB-FM-02-11";
@@ -455,10 +488,18 @@
         font-weight: normal;
         color: #000;
         vertical-align: top;
-        padding-top: 6px;
+        padding-top: 4px;
     }
 
-
+    @bottom-center {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: Lato, 'Helvetica Neue', Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: normal;
+        color: #000;
+        vertical-align: top;
+        padding-top: 4px;
+    }
 
     @bottom-right {
         content: "Revision No. 01";
@@ -467,7 +508,7 @@
         font-weight: normal;
         color: #000;
         vertical-align: top;
-        padding-top: 6px;
+        padding-top: 4px;
     }
 }
 
@@ -476,6 +517,16 @@
     html,
     body {
         height: auto !important;
+    }
+
+    .report-pdf-2 {
+        padding: 0 1%;
+    }
+
+    .report-pdf-2,
+    .report-pdf-2 * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 
     .repeating-page-footer {
@@ -487,10 +538,12 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 20px;
-    margin: 20px 0;
+    font-size: 17px;
+    margin: 10px 0;
     font-weight: bold;
     color: #000;
+    page-break-inside: avoid;
+    break-inside: avoid;
 }
 
 .end-test::before,
@@ -503,14 +556,43 @@
 .signature-section {
     display: flex;
     justify-content: space-between;
-    margin-top: 50px;
+    align-items: flex-end;
+    margin-top: 12px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.signature-col {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.signature-img-wrap {
+    height: 109px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.signature-img {
+    max-height: 109px;
+    width: auto;
+    object-fit: contain;
 }
 
 .signature-box {
-    width: 40%;
+    width: 100%;
     text-align: center;
     border-top: 1px solid #000;
-    padding-top: 8px;
-    font-size: 22px;
+    padding-top: 6px;
+    font-size: 20px;
     font-weight: bold;
+
+    p {
+        margin: 0;
+        line-height: 1.25;
+    }
 }
