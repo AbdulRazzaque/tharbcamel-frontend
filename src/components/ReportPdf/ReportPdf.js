@@ -1,6 +1,7 @@
 import React from 'react'
 import "./ReportPdf.scss"
 import labManagersign from "../images/labManagersign.png"
+import ReportBrandHeader from "./ReportBrandHeader"
 import { positionSignaturesOnLastPage, registerPrintSignatureListeners } from "./signaturePosition"
 
 function ReportPdf(props) {
@@ -31,8 +32,7 @@ function ReportPdf(props) {
     }, [])
     return (
         <div className="report-pdf-2" ref={reportRef}>
-
-            <h1 className='text-center '>Serology Test Report   تقرير اختبارات البروسيلا المصليه </h1>
+            <ReportBrandHeader />
             <section className="new-report-header">
                 <table className="ui celled table dark-border new-header-table">
                     <tbody>

@@ -1,8 +1,40 @@
 .report-pdf-2 {
     padding: 1% 2%;
 
+    .report-brand-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        font-family: Lato, 'Helvetica Neue', Arial, Helvetica, sans-serif;
+        color: #000;
+
+        .brand-text {
+            text-align: left;
+            line-height: 1.25;
+        }
+
+        .brand-hospital {
+            font-size: 21px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .brand-division {
+            font-size: 18px;
+            font-weight: 400;
+            color: #000;
+        }
+
+        .brand-logo {
+            height: 76px;
+            width: auto;
+            object-fit: contain;
+        }
+    }
+
     h1.text-center {
-        margin-top: 0;
+        margin-top: 2px;
         margin-bottom: 8px;
         font-size: 2.1rem;
     }
