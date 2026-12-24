@@ -21,7 +21,7 @@ function collectBreakableUnits(rootEl, sigEl, rootTop) {
     const units = [];
 
     Array.from(rootEl.children).forEach((child) => {
-        if (child === sigEl || child.classList.contains("repeating-page-footer")) {
+        if (child === sigEl || child.classList.contains("screen-report-footer")) {
             return;
         }
 

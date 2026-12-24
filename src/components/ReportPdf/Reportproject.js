@@ -2,6 +2,7 @@ import React from 'react'
 import "./ReportPdf.scss"
 import labManagersign from "../images/labManagersign.png"
 import ReportBrandHeader from "./ReportBrandHeader"
+import ReportPrintLayout from "./ReportPrintLayout"
 import { positionSignaturesOnLastPage, registerPrintSignatureListeners } from "./signaturePosition"
 
 function Reportproject(props) {
@@ -28,7 +29,7 @@ function Reportproject(props) {
         };
     }, [])
     return (
-        <div className="report-pdf-2" ref={reportRef}>
+        <ReportPrintLayout reportRef={reportRef}>
             <ReportBrandHeader />
             <section className="new-report-header">
                 <table className="ui celled table dark-border new-header-table">
@@ -344,12 +345,7 @@ function Reportproject(props) {
                     </div>
                 </div>
             </div>
-            <div className="repeating-page-footer">
-                <div>MCB-FM-02-11</div>
-                <div>Page 1</div>
-                <div>Revision No.01</div>
-            </div>
-        </div>
+        </ReportPrintLayout>
     )
 }
 

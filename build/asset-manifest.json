@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/static/css/main.206155c2.chunk.css",
-    "main.js": "/static/js/main.1e7744af.chunk.js",
-    "main.js.map": "/static/js/main.1e7744af.chunk.js.map",
+    "main.css": "/static/css/main.8d6465a4.chunk.css",
+    "main.js": "/static/js/main.eee682b5.chunk.js",
+    "main.js.map": "/static/js/main.eee682b5.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.3eb803d4.js",
     "runtime-main.js.map": "/static/js/runtime-main.3eb803d4.js.map",
     "static/js/2.2e3ccaaf.chunk.js": "/static/js/2.2e3ccaaf.chunk.js",
     "static/js/2.2e3ccaaf.chunk.js.map": "/static/js/2.2e3ccaaf.chunk.js.map",
     "index.html": "/index.html",
-    "static/css/main.206155c2.chunk.css.map": "/static/css/main.206155c2.chunk.css.map",
+    "static/css/main.8d6465a4.chunk.css.map": "/static/css/main.8d6465a4.chunk.css.map",
     "static/js/2.2e3ccaaf.chunk.js.LICENSE.txt": "/static/js/2.2e3ccaaf.chunk.js.LICENSE.txt",
     "static/media/Tharblogo.3dccf7a1.png": "/static/media/Tharblogo.3dccf7a1.png",
     "static/media/labManagersign.44345649.png": "/static/media/labManagersign.44345649.png",
@@ -17,7 +17,7 @@
   "entrypoints": [
     "static/js/runtime-main.3eb803d4.js",
     "static/js/2.2e3ccaaf.chunk.js",
-    "static/css/main.206155c2.chunk.css",
-    "static/js/main.1e7744af.chunk.js"
+    "static/css/main.8d6465a4.chunk.css",
+    "static/js/main.eee682b5.chunk.js"
   ]
 }
