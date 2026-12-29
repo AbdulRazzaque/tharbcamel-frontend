@@ -35,6 +35,7 @@ function TharbProjectGR(props) {
     const [testRequired,setTestRequired] = React.useState('Brucella')
     const [organization,setOrganization] = React.useState(options[0])
     const [comment,setComment]=React.useState("")
+    const [rejectedReason,setRejectedReason]=React.useState("")
 
     const [reportNumber,setReportNumber]=React.useState("")
     const [orderBatch,setOrderBatch]=React.useState("SEP1")
@@ -51,6 +52,7 @@ function TharbProjectGR(props) {
     const [positive,setPositive] = React.useState([])
     const [suspect,setSuspect] = React.useState([])
     const [noBlood,setNoBlood] = React.useState([])
+    const [rejected,setRejected] = React.useState([])
 
     //modalHooks
     const [open,setOpen] = React.useState(false)
@@ -80,10 +82,12 @@ function TharbProjectGR(props) {
             setNegative(editdetail.negative)
             setPending(editdetail.pending)
             setPositive(editdetail.positive)
-            setNoBlood(editdetail.noBlood)
+            setNoBlood(editdetail.noBlood || [])
+            setRejected(editdetail.rejected || [])
             setSuspect(editdetail.suspect)
             setSingleReportData(editdetail)
             setComment(editdetail.comment)
+            setRejectedReason(editdetail.rejectedReason || "")
             setTestRequired(editdetail.testRequired)
         }else{
             //create
@@ -141,6 +145,8 @@ function TharbProjectGR(props) {
         setPositive([])
         setSuspect([])
         setNoBlood([])
+        setRejected([])
+        setRejectedReason("")
         setPending([])
         setNegative(batchArray.map(item=>({...item,name:"",bapat:"-ve",bct:"-ve",celisa:"-ve",judgement:"Negative"})))
     }
@@ -208,6 +214,20 @@ function TharbProjectGR(props) {
                 return item;
             })
             setNoBlood(arr)
+        }else if(hook==="rejected"){
+            let arr = rejected.map(item=>{
+                if(e.target.checked===true){
+                    item[test] = "";
+                    // if(test==="celisa"){
+                    //     item[test] = "0";
+                    // }
+                }else{
+                    item[test] = "";
+                }
+                
+                return item;
+            })
+            setRejected(arr)
         }
         else{
             let arr = suspect.map(item=>{
@@ -272,6 +292,16 @@ function TharbProjectGR(props) {
                 })
             )
         }
+        else if(modalData.judgement==="Rejected"){
+            setRejected(
+                rejected.map(i=>{
+                    if(i.neck===modalData.neck){
+                        i[modalData.updateValue]=valueTest;
+                    }
+                    return i;
+                })
+            )
+        }
         else{
             setSuspect(
                 suspect.map(i=>{
@@ -304,12 +334,14 @@ function TharbProjectGR(props) {
                 pending,
                 positive,
                 noBlood,
+                rejected,
                 suspect,
                 batchArray,
                 testRequired,
                 sampleType,
                 organization,
                 comment,
+                rejectedReason: rejected.length > 0 ? rejectedReason : "",
                 ...data
             }
             console.log(obj)
@@ -321,7 +353,7 @@ function TharbProjectGR(props) {
                     if(res.data.msg==="success"){
                         setMessage({type:"success",message:"Report Saved Successfully"})
                         if(download){
-                            props.history.push("/reportproject",{noBlood,negative,pending,positive,suspect,comment,reportNumber,workOrderDate,mainDate,sampleQuantity:data.sampleQuantity,ownerName:data.ownerName,workOrder:`${workOrderDate}-SEP${newOrderNumber}`})
+                            props.history.push("/reportproject",{noBlood,rejected,rejectedReason:rejected.length>0?rejectedReason:"",negative,pending,positive,suspect,comment,reportNumber,workOrderDate,mainDate,sampleQuantity:data.sampleQuantity,ownerName:data.ownerName,workOrder:`${workOrderDate}-SEP${newOrderNumber}`})
                         }else{
                             window.location.reload(false);
                         }
@@ -342,7 +374,7 @@ function TharbProjectGR(props) {
                     if(res.data.msg==="success"){
                         setMessage({type:"success",message:"Report Saved Successfully"})
                         if(download){
-                            props.history.push("/reportproject",{noBlood,negative,pending,positive,suspect,comment,reportNumber,workOrderDate,mainDate,sampleQuantity:data.sampleQuantity,ownerName:data.ownerName,workOrder:`${workOrderDate}-SEP${newOrderNumber}`})
+                            props.history.push("/reportproject",{noBlood,rejected,rejectedReason:rejected.length>0?rejectedReason:"",negative,pending,positive,suspect,comment,reportNumber,workOrderDate,mainDate,sampleQuantity:data.sampleQuantity,ownerName:data.ownerName,workOrder:`${workOrderDate}-SEP${newOrderNumber}`})
                         }else{
                             window.location.reload(false);
                         }
@@ -375,9 +407,12 @@ function TharbProjectGR(props) {
         }
         else if(addIn==="Suspect"){
             setSuspect([...suspect,{...item,judgement:"Suspect",bapat:"±ve",bct:"±ve",celisa:"±ve"}])
-        }else{
+        }else if(addIn==="No Blood"){
             //noblood
             setNoBlood([...noBlood,{...item,judgement:"No Blood",bapat:"",bct:"",celisa:""}])
+        }else{
+            //rejected
+            setRejected([...rejected,{...item,judgement:"Rejected",bapat:"",bct:"",celisa:""}])
         }
 
         //remove from array's condidtion
@@ -392,9 +427,12 @@ function TharbProjectGR(props) {
         }
         else if(removeFrom==="Suspect"){
             setSuspect(suspect.filter(i=>i.neck!==item.neck))
-        }else{
+        }else if(removeFrom==="No Blood"){
             //noblood
             setNoBlood(noBlood.filter(i=>i.neck!==item.neck))
+        }else{
+            //rejected
+            setRejected(rejected.filter(i=>i.neck!==item.neck))
         }
     }
     
@@ -541,7 +579,7 @@ function TharbProjectGR(props) {
             {/* report mapping----------------------------- */}
 
 
-            {(negative?.length>0 || pending?.length>0 || positive?.length>0 || suspect?.length>0 || noBlood?.length>0)&&<section className="generated-report-section">
+            {(negative?.length>0 || pending?.length>0 || positive?.length>0 || suspect?.length>0 || noBlood?.length>0 || rejected?.length>0)&&<section className="generated-report-section">
             <h1>Generated Report</h1>
 
             {negative?.length>0&&<div className="sample-div">
@@ -602,6 +640,9 @@ function TharbProjectGR(props) {
                                 else if(e.target.value==="No Blood"){
                                     handleChangeStatus("No Blood",item.judgement,item)
                                 }
+                                else if(e.target.value==="Rejected"){
+                                    handleChangeStatus("Rejected",item.judgement,item)
+                                }
                                 else{
                                     handleChangeStatus("Suspect",item.judgement,item)
                                 }
@@ -612,6 +653,7 @@ function TharbProjectGR(props) {
                             <FormControlLabel value="Positive" disabled={item.judgement==="Positive"?true:false} control={<Radio  />} label="Positive" />
                             <FormControlLabel value="Suspect" disabled={item.judgement==="Suspect"?true:false}  control={<Radio />} label="Suspect" />
                             <FormControlLabel value="No Blood" disabled={item.judgement==="No Blood"?true:false}  control={<Radio />} label="No Blood" />
+                            <FormControlLabel value="Rejected" disabled={item.judgement==="Rejected"?true:false}  control={<Radio />} label="Rejected" />
                         </RadioGroup>
                         </FormControl>
                         </td>
@@ -686,6 +728,9 @@ function TharbProjectGR(props) {
                                 else if(e.target.value==="No Blood"){
                                     handleChangeStatus("No Blood",item.judgement,item)
                                 }
+                                else if(e.target.value==="Rejected"){
+                                    handleChangeStatus("Rejected",item.judgement,item)
+                                }
                                     else if(e.target.value==="Suspect"){
                                     handleChangeStatus("Suspect",item.judgement,item)
                                 }
@@ -699,6 +744,7 @@ function TharbProjectGR(props) {
                             <FormControlLabel value="Positive"  control={<Radio  />} label="Positive" />
                             <FormControlLabel value="Suspect"  control={<Radio />} label="Suspect" />
                             <FormControlLabel value="No Blood" disabled={item.judgement==="No Blood"?true:false}  control={<Radio />} label="No Blood" />
+                            <FormControlLabel value="Rejected" disabled={item.judgement==="Rejected"?true:false}  control={<Radio />} label="Rejected" />
                         </RadioGroup>
                         </FormControl>
                         </td>
@@ -773,6 +819,9 @@ function TharbProjectGR(props) {
                                 else if(e.target.value==="No Blood"){
                                     handleChangeStatus("No Blood",item.judgement,item)
                                 }
+                                else if(e.target.value==="Rejected"){
+                                    handleChangeStatus("Rejected",item.judgement,item)
+                                }
                                 else{
                                     handleChangeStatus("Suspect",item.judgement,item)
                                 }
@@ -783,6 +832,7 @@ function TharbProjectGR(props) {
                             <FormControlLabel value="Positive" disabled control={<Radio  />} label="Positive" />
                             <FormControlLabel value="Suspect"  control={<Radio />} label="Suspect" />
                             <FormControlLabel value="No Blood" disabled={item.judgement==="No Blood"?true:false}  control={<Radio />} label="No Blood" />
+                            <FormControlLabel value="Rejected" disabled={item.judgement==="Rejected"?true:false}  control={<Radio />} label="Rejected" />
                         </RadioGroup>
                         </FormControl>
                         </td>
@@ -860,6 +910,9 @@ function TharbProjectGR(props) {
                                 else if(e.target.value==="No Blood"){
                                     handleChangeStatus("No Blood",item.judgement,item)
                                 }
+                                else if(e.target.value==="Rejected"){
+                                    handleChangeStatus("Rejected",item.judgement,item)
+                                }
                                 else{
                                     handleChangeStatus("Positive",item.judgement,item)
                                 }
@@ -870,6 +923,7 @@ function TharbProjectGR(props) {
                             <FormControlLabel value="Positive"  control={<Radio  />} label="Positive" />
                             <FormControlLabel value="Suspect" disabled control={<Radio />} label="Suspect" />
                             <FormControlLabel value="No Blood" disabled={item.judgement==="No Blood"?true:false}  control={<Radio />} label="No Blood" />
+                            <FormControlLabel value="Rejected" disabled={item.judgement==="Rejected"?true:false}  control={<Radio />} label="Rejected" />
                         </RadioGroup>
                         </FormControl>
                         </td>
@@ -924,6 +978,90 @@ function TharbProjectGR(props) {
                         <td style={{color:"green"}}>{item.judgement.toUpperCase()}</td>
                         <td>
                         <FormControl>
+                        <RadioGroup
+                            row
+                            aria-labelledby="demo-row-radio-buttons-group-label"
+                            name="row-radio-buttons-group"
+                            value={item.judgement}
+                            onChange={(e)=>{
+                                console.log(e)
+                                if(e.target.value==="Negative"){
+                                    handleChangeStatus("Negative",item.judgement,item)
+                                }
+                                else if(e.target.value==="Pending"){
+                                    handleChangeStatus("Pending",item.judgement,item)
+                                }
+                                else if(e.target.value==="Positive"){
+                                    handleChangeStatus("Positive",item.judgement,item)
+                                }
+                                else if(e.target.value==="Rejected"){
+                                    handleChangeStatus("Rejected",item.judgement,item)
+                                }
+                                else{
+                                    handleChangeStatus("Suspect",item.judgement,item)
+                                }
+                            }}
+                        >
+                            <FormControlLabel value="Negative" disabled={item.judgement==="Negative"?true:false} control={<Radio  />} label="Negative" />
+                            <FormControlLabel value="Pending" disabled={item.judgement==="Pending"?true:false} control={<Radio  />} label="Pending" />
+                            <FormControlLabel value="Positive" disabled={item.judgement==="Positive"?true:false} control={<Radio  />} label="Positive" />
+                            <FormControlLabel value="Suspect" disabled={item.judgement==="Suspect"?true:false}  control={<Radio />} label="Suspect" />
+                            <FormControlLabel value="No Blood" disabled={item.judgement==="No Blood"?true:false}  control={<Radio />} label="No Blood" />
+                            <FormControlLabel value="Rejected" disabled={item.judgement==="Rejected"?true:false}  control={<Radio />} label="Rejected" />
+                        </RadioGroup>
+                        </FormControl>
+                        </td>
+                    </tr>
+                ))
+            }
+             </tbody>
+            </table>
+            <FormGroup
+            row
+            >
+            <FormControlLabel onChange={(e)=>handleCheckboxChange("bapat","noBlood",e)} control={<Checkbox defaultChecked />} label="BAPAT" />
+            <FormControlLabel onChange={(e)=>handleCheckboxChange("bct","noBlood",e)} control={<Checkbox defaultChecked />} label="BCT" />
+            <FormControlLabel onChange={(e)=>handleCheckboxChange("celisa","noBlood",e)} control={<Checkbox defaultChecked />} label="cElisa" />
+            </FormGroup>
+            </div>}
+
+            {rejected?.length>0&&<div className="sample-div">
+            <h2 className="my-5">Rejected Samples</h2>
+            <table className="ui celled table">
+                <thead>
+                    <tr><th>Sr No</th>
+                    <th>Microchip</th>
+                    <th>Neck</th>
+                    <th>Name</th>
+                    <th>BAPAT</th>
+                    <th>RBT</th>
+                    <th>cElisa</th>
+                    <th>judgement</th>
+                    <th>Change Judgement</th>
+                </tr></thead>
+            <tbody>
+            {
+                rejected?.map((item,index)=>(
+                    <tr key={index}>
+                        <td>{item.sr?item.sr:index+1}</td>
+                        <td>{item.microchip}</td>
+                        <td>{item.neck}</td>
+                        <td>{item.name}</td>
+                        <td>{item.bapat} {item.bapat&&<IconButton onClick={()=>{
+                            setModalData({...item,updateValue:"bapat"})
+                            setOpen(true)
+                        }}><EditIcon sx={{fontSize:18}} /></IconButton>}</td>
+                        <td>{item.bct} {item.bct&&<IconButton onClick={()=>{
+                            setModalData({...item,updateValue:"bct"})
+                            setOpen(true)
+                        }}><EditIcon sx={{fontSize:18}} /></IconButton>}</td>
+                        <td>{item.celisa} {item.celisa&&<IconButton onClick={()=>{
+                            setModalData({...item,updateValue:"celisa"})
+                            setOpen(true)
+                        }}><EditIcon sx={{fontSize:18}} /></IconButton>}</td>
+                        <td style={{color:"green"}}>{item.judgement.toUpperCase()}</td>
+                        <td>
+                        <FormControl>
                         {/* <FormLabel id="demo-row-radio-buttons-group-label">Select Status</FormLabel> */}
                         <RadioGroup
                             row
@@ -941,6 +1079,9 @@ function TharbProjectGR(props) {
                                 else if(e.target.value==="Positive"){
                                     handleChangeStatus("Positive",item.judgement,item)
                                 }
+                                else if(e.target.value==="No Blood"){
+                                    handleChangeStatus("No Blood",item.judgement,item)
+                                }
                                 else{
                                     handleChangeStatus("Suspect",item.judgement,item)
                                 }
@@ -954,6 +1095,7 @@ function TharbProjectGR(props) {
                             <FormControlLabel value="Positive" disabled={item.judgement==="Positive"?true:false} control={<Radio  />} label="Positive" />
                             <FormControlLabel value="Suspect" disabled={item.judgement==="Suspect"?true:false}  control={<Radio />} label="Suspect" />
                             <FormControlLabel value="No Blood" disabled={item.judgement==="No Blood"?true:false}  control={<Radio />} label="No Blood" />
+                            <FormControlLabel value="Rejected" disabled={item.judgement==="Rejected"?true:false}  control={<Radio />} label="Rejected" />
                         </RadioGroup>
                         </FormControl>
                         </td>
@@ -965,10 +1107,23 @@ function TharbProjectGR(props) {
             <FormGroup
             row
             >
-            <FormControlLabel onChange={(e)=>handleCheckboxChange("bapat","noBlood",e)} control={<Checkbox defaultChecked />} label="BAPAT" />
-            <FormControlLabel onChange={(e)=>handleCheckboxChange("bct","noBlood",e)} control={<Checkbox defaultChecked />} label="BCT" />
-            <FormControlLabel onChange={(e)=>handleCheckboxChange("celisa","noBlood",e)} control={<Checkbox defaultChecked />} label="cElisa" />
+            <FormControlLabel onChange={(e)=>handleCheckboxChange("bapat","rejected",e)} control={<Checkbox defaultChecked />} label="BAPAT" />
+            <FormControlLabel onChange={(e)=>handleCheckboxChange("bct","rejected",e)} control={<Checkbox defaultChecked />} label="BCT" />
+            <FormControlLabel onChange={(e)=>handleCheckboxChange("celisa","rejected",e)} control={<Checkbox defaultChecked />} label="cElisa" />
             </FormGroup>
+            <div className="mt-4" style={{textAlign:"center"}}>
+                <h3>Rejection Reason</h3>
+                <TextField
+                  id="rejected-reason-field"
+                  label="Enter Rejection Reason"
+                  multiline
+                  rows={3}
+                  sx={{width:500}}
+                  value={rejectedReason}
+                  onChange={(e)=>setRejectedReason(e.target.value)}
+                  variant="filled"
+                />
+            </div>
             </div>}
 
         <div style={{textAlign:"center"}}>

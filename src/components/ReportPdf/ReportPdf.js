@@ -1,9 +1,70 @@
 import React from 'react'
 import "./ReportPdf.scss"
-import labManagersign from "../images/labManagersign.png"
 import ReportBrandHeader from "./ReportBrandHeader"
 import ReportPrintLayout from "./ReportPrintLayout"
+import ReportSignatureSection from "./ReportSignatureSection"
+import ReportSummarySection from "./ReportSummarySection"
 import { positionSignaturesOnLastPage, registerPrintSignatureListeners } from "./signaturePosition"
+
+function HospitalSampleTable({ heading, samples, judgementClassName = "", boldJudgement = true, footerExtra = null }) {
+    if (!samples || samples.length === 0) return null;
+    const first = samples[0];
+    const showBapat = Boolean(first?.bapat?.length);
+    const showBct = Boolean(first?.bct?.length);
+    const showCelisa = Boolean(first?.celisa?.length);
+
+    return (
+        <>
+            {heading}
+            <table className="ui celled table dark-border">
+                <thead>
+                    <tr>
+                        <th className="dark-border">
+                            <div>S.N</div>
+                            <div dir="rtl">م</div>
+                        </th>
+                        <th className="dark-border">
+                            <div>Microchip</div>
+                            <div dir="rtl">رقم الشريحه</div>
+                        </th>
+                        <th className="dark-border">
+                            <div>Neck</div>
+                            <div dir="rtl">رقم الرقبه</div>
+                        </th>
+                        <th className="dark-border">
+                            <div>Name</div>
+                            <div dir="rtl">الاسم</div>
+                        </th>
+                        {showBapat && <th className="dark-border">BAPAT</th>}
+                        {showBct && <th className="dark-border">RBT</th>}
+                        {showCelisa && <th className="dark-border">cElisa</th>}
+                        <th className="dark-border">
+                            <div>JUDGEMENT</div>
+                            <div dir="rtl">النتيجة</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {samples.map((item, index) => (
+                        <tr key={index}>
+                            <td className="dark-border" data-label="Name">{index + 1}</td>
+                            <td className="dark-border" data-label="Age">{item.microchip}</td>
+                            <td className="dark-border" data-label="Job">{item.neck}</td>
+                            <td className="dark-border" data-label="Job"></td>
+                            {showBapat && <td className="dark-border" data-label="Job">{item.bapat.toUpperCase()}</td>}
+                            {showBct && <td className="dark-border" data-label="Job">{item.bct.toUpperCase()}</td>}
+                            {showCelisa && <td className="dark-border" data-label="Job">{item.celisa.toUpperCase()}</td>}
+                            <td className={`dark-border ${judgementClassName}`.trim()} data-label="Job">
+                                {boldJudgement ? <b>{item.judgement.toUpperCase()}</b> : item.judgement.toUpperCase()}
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            {footerExtra}
+        </>
+    );
+}
 
 function ReportPdf(props) {
     console.log(props)
@@ -11,12 +72,15 @@ function ReportPdf(props) {
     const sampleRef = String(details?.workOrder || details?.reportNumber || "")
         .replace(/\\/g, "\\\\")
         .replace(/"/g, '\\"');
+    const noBloodSamples = details?.noBlood || [];
+    const rejectedSamples = details?.rejected || [];
     const allSamples = [
         ...(details?.negative || []),
         ...(details?.pending || []),
         ...(details?.positive || []),
         ...(details?.suspect || []),
-        ...(details?.noBlood || []),
+        ...noBloodSamples,
+        ...rejectedSamples,
     ];
     const hasCelisa = allSamples.some(item => String(item?.celisa || "").trim().length > 0);
     const reportRef = React.useRef(null);
@@ -86,237 +150,51 @@ function ReportPdf(props) {
                 </table>
             </section>
 
-            <section className="container-fourth">
-                <h1>نتائج الفحص</h1>
-                <h2 className='text-center my-4 '>Test Results</h2>
-                <div className="row  mx-auto justify-content-center">
-                    <div className="col-2 heading">
-                        <h2>Negative</h2>
-                    </div>
-                    <div className="col-2 heading">
-                        <h2>Suspected</h2>
-                    </div>
-                    {/* <div className="col-2 heading">
-                        <h2>Pending</h2>
-                    </div> */}
-                    <div className="col-2 heading">
-                        <h2>Positive</h2>
-                    </div>
-                    {/* <div className="col-2 heading">
-                        <h2>Without blood</h2>
-                    </div> */}
-                    <div className="col-2 heading">
-                        <h2>TOTAL samples</h2>
-                    </div>
-                </div>
-                <div className="row  mx-auto justify-content-center">
-                    <div className="col-2 heading">
-                        <h2>سلبى</h2>
-                    </div>
-                    <div className="col-2 heading">
-                        <h2>مشتبه</h2>
-                    </div>
-                    {/* <div className="col-2 heading">
-                        <h2>قيد الانتظار</h2>
-                    </div> */}
-                    <div className="col-2 heading">
-                        <h2>الايجابى</h2>
-                    </div>
-                    {/* <div className="col-2 heading">
-                        <h2>بدون دم</h2>
-                    </div> */}
-                    <div className="col-2 heading">
-                        <h2>اجمالى العينات</h2>
-                    </div>
-                </div>
-                <div className="row m-auto justify-content-center row2">
-                    <div className="col-2 heading-value">
-                        <h2>{details.negative.length}</h2>
-                    </div>
-                    <div className="col-2 heading-value">
-                        <h2>{details.suspect.length}</h2>
-                    </div>
-                    {/* <div className="col-2 heading-value">
-                        <h2>{details.pending.length}</h2>
-                    </div> */}
-                    <div className="col-2 heading-value">
-                        <h2>{details.positive.length}</h2>
-                    </div>
+            <ReportSummarySection details={details} noBloodSamples={noBloodSamples} rejectedSamples={rejectedSamples} />
 
-                    {/* <div className="col-2 heading-value">
+            <HospitalSampleTable
+                heading={<h2 className="right">Rejected/ المرفوضه</h2>}
+                samples={rejectedSamples}
+                boldJudgement={false}
+                footerExtra={
+                    String(details?.rejectedReason || "").trim().length > 0 && (
+                        <div className="rejected-reason-box">
+                            <div className="rejected-reason-title">Rejection Reason / سبب الرفض</div>
+                            <div className="rejected-reason-text" dir="auto">{details.rejectedReason}</div>
+                        </div>
+                    )
+                }
+            />
 
-                        <h2>{details.noBlood.length}</h2>
-                    </div> */}
-                    <div className="col-2 heading-value">
-                        <h2>{details.negative.length + details.pending.length + details.suspect.length + details.positive.length + details.noBlood.length}</h2>
+            <HospitalSampleTable
+                heading={<h2 className="right">NEGATIVE السلبى /<span style={{ background: "lightgreen", textDecoration: 'underline', textUnderlineOffset: '8px' }}>لم تظهر إصابة بالمرض</span></h2>}
+                samples={details.negative}
+                judgementClassName="negative1"
+            />
 
+            <HospitalSampleTable
+                heading={<h2 className="right">POSITIVE الايجابى /<span style={{ background: "#FF7F7F", textDecoration: 'underline', textUnderlineOffset: '8px' }}>مصاب بالمرض</span></h2>}
+                samples={details.positive}
+                judgementClassName="positive1"
+            />
 
-                    </div>
-                </div>
-            </section>
+            <HospitalSampleTable
+                heading={<h2 className="right">SUSPECT المشتبه /<span style={{ background: "#ffd699", textDecoration: 'underline', textUnderlineOffset: '8px' }}> إصابة محتملة بالمرض</span></h2>}
+                samples={details.suspect}
+                judgementClassName="suspect"
+            />
 
-            {details.negative.length > 0 && <>
-                {/* <h2 className="right">NEGATIVE: السلبى</h2> */}
-                <h2 className="right">NEGATIVE السلبى /<span style={{ background: "green", textDecoration: 'underline', textUnderlineOffset: '8px' }}>لم تظهر إصابة بالمرض</span></h2>
-                <table className="ui celled table dark-border">
-                    <thead>
-                        <tr><th className="dark-border">S.N</th>
-                            <th className="dark-border">Microchip</th>
-                            <th className="dark-border">Neck</th>
-                            <th className="dark-border">Name</th>
-                            {details.negative[0].bapat.length > 0 && <th className="dark-border">BAPAT</th>}
-                            {details.negative[0].bct.length > 0 && <th className="dark-border">RBT</th>}
-                            {details.negative[0].celisa.length > 0 && <th className="dark-border">cElisa</th>}
-                            <th className="dark-border">JUDGEMENT</th>
-                        </tr></thead>
-                    <tbody>
-                        {
-                            details.negative.map((item, index) => <tr>
-                                <td className="dark-border" data-label="Name">{index + 1}</td>
-                                <td className="dark-border" data-label="Age">{item.microchip}</td>
-                                <td className="dark-border" data-label="Job">{item.neck}</td>
-                                <td className="dark-border" data-label="Job"></td>
-                                {details.negative[0].bapat.length > 0 && <td className="dark-border" data-label="Job">{item.bapat.toUpperCase()}</td>}
-                                {details.negative[0].bct.length > 0 && <td className="dark-border" data-label="Job">{item.bct.toUpperCase()}</td>}
-                                {details.negative[0].celisa.length > 0 && <td className="dark-border" data-label="Job">{item.celisa.toUpperCase()}</td>}
-                                <td className="dark-border negative1" data-label="Job"><b>{item.judgement.toUpperCase()}</b></td>
-                            </tr>)
-                        }
-                    </tbody>
+            <HospitalSampleTable
+                heading={<h2 className="right">Pending / قيد الانتظار</h2>}
+                samples={details.pending}
+                judgementClassName="pending"
+            />
 
-                </table>
-
-            </>}
-            {details.pending.length > 0 && <>
-                {/* <h2 className="right">NEGATIVE: السلبى</h2> */}
-                {/* <h2 className="right">Pending السلبى /<span style={{background:"green",textDecoration:'underline',textUnderlineOffset:'8px'}}>لم تظهر إصابة بالمرض</span></h2> */}
-                <h2 className="right">Pending / قيد الانتظار</h2>
-                <table className="ui celled table dark-border">
-                    <thead>
-                        <tr><th className="dark-border">S.N</th>
-                            <th className="dark-border">Microchip</th>
-                            <th className="dark-border">Neck</th>
-                            <th className="dark-border">Name</th>
-                            {details.pending[0].bapat.length > 0 && <th className="dark-border">BAPAT</th>}
-                            {details.pending[0].bct.length > 0 && <th className="dark-border">RBT</th>}
-                            {details.pending[0].celisa.length > 0 && <th className="dark-border">cElisa</th>}
-                            <th className="dark-border">JUDGEMENT</th>
-                        </tr></thead>
-                    <tbody>
-                        {
-                            details.pending.map((item, index) => <tr>
-                                <td className="dark-border" data-label="Name">{index + 1}</td>
-                                <td className="dark-border" data-label="Age">{item.microchip}</td>
-                                <td className="dark-border" data-label="Job">{item.neck}</td>
-                                <td className="dark-border" data-label="Job"></td>
-                                {details.pending[0].bapat.length > 0 && <td className="dark-border" data-label="Job">{item.bapat.toUpperCase()}</td>}
-                                {details.pending[0].bct.length > 0 && <td className="dark-border" data-label="Job">{item.bct.toUpperCase()}</td>}
-                                {details.pending[0].celisa.length > 0 && <td className="dark-border" data-label="Job">{item.celisa.toUpperCase()}</td>}
-                                <td className="dark-border pending" data-label="Job"><b>{item.judgement.toUpperCase()}</b></td>
-                            </tr>)
-                        }
-                    </tbody>
-
-                </table>
-
-            </>}
-
-            {details.positive.length > 0 && <>
-                {/* <h2 className="right">POSITIVE:  الايجابى</h2> */}
-                <h2 className="right">POSITIVE الايجابى /<span style={{ background: "red", textDecoration: 'underline', textUnderlineOffset: '8px' }}>مصاب بالمرض</span></h2>
-
-                <table className="ui celled table dark-border">
-                    <thead>
-                        <tr><th className="dark-border">S.N</th>
-                            <th className="dark-border">Microchip</th>
-                            <th className="dark-border">Neck</th>
-                            <th className="dark-border">Name</th>
-                            {details.positive[0].bapat.length > 0 && <th className="dark-border">BAPAT</th>}
-                            {details.positive[0].bct.length > 0 && <th className="dark-border">RBT</th>}
-                            {details.positive[0].celisa.length > 0 && <th className="dark-border">cElisa</th>}
-                            <th className="dark-border">JUDGEMENT</th>
-                        </tr></thead>
-                    <tbody>
-                        {
-                            details.positive.map((item, index) => <tr>
-                                <td className="dark-border" data-label="Name">{index + 1}</td>
-                                <td className="dark-border" data-label="Age">{item.microchip}</td>
-                                <td className="dark-border" data-label="Job">{item.neck}</td>
-                                <td className="dark-border" data-label="Job"></td>
-                                {details.positive[0].bapat.length > 0 && <td className="dark-border" data-label="Job">{item.bapat.toUpperCase()}</td>}
-                                {details.positive[0].bct.length > 0 && <td className="dark-border" data-label="Job">{item.bct.toUpperCase()}</td>}
-                                {details.positive[0].celisa.length > 0 && <td className="dark-border" data-label="Job">{item.celisa.toUpperCase()}</td>}
-                                <td className="dark-border positive1" data-label="Job"><b>{item.judgement.toUpperCase()}</b></td>
-                            </tr>)
-                        }
-                    </tbody>
-                </table>
-
-            </>}
-
-
-            {details.suspect.length > 0 && <>
-                {/* <h2 className="right">SUSPECT: المشتبه</h2> */}
-                <h2 className="right">SUSPECT المشتبه /<span style={{ background: "orange", textDecoration: 'underline', textUnderlineOffset: '8px' }}> إصابة محتملة بالمرض</span></h2>
-
-                <table className="ui celled table dark-border">
-                    <thead>
-                        <tr><th className="dark-border">S.N</th>
-                            <th className="dark-border">Microchip</th>
-                            <th className="dark-border">Neck</th>
-                            <th className="dark-border">Name</th>
-                            {details.suspect[0].bapat.length > 0 && <th className="dark-border">BAPAT</th>}
-                            {details.suspect[0].bct.length > 0 && <th className="dark-border">RBT</th>}
-                            {details.suspect[0].celisa.length > 0 && <th className="dark-border">cElisa</th>}
-                            <th className="dark-border">JUDGEMENT</th>
-                        </tr></thead>
-                    <tbody>
-                        {
-                            details.suspect.map((item, index) => <tr>
-                                <td className="dark-border" data-label="Name">{index + 1}</td>
-                                <td className="dark-border" data-label="Age">{item.microchip}</td>
-                                <td className="dark-border" data-label="Job">{item.neck}</td>
-                                <td className="dark-border" data-label="Job"></td>
-                                {details.suspect[0].bapat.length > 0 && <td className="dark-border" data-label="Job">{item.bapat.toUpperCase()}</td>}
-                                {details.suspect[0].bct.length > 0 && <td className="dark-border" data-label="Job">{item.bct.toUpperCase()}</td>}
-                                {details.suspect[0].celisa.length > 0 && <td className="dark-border" data-label="Job">{item.celisa.toUpperCase()}</td>}
-                                <td className="dark-border suspect" data-label="Job"><b>{item.judgement.toUpperCase()}</b></td>
-                            </tr>)
-                        }
-                    </tbody>
-                </table>
-
-            </>}
-
-            {details.noBlood.length > 0 && <>
-                <h3 className="right">No Blood: بدون دم</h3>
-                <table className="ui celled table dark-border">
-                    <thead>
-                        <tr><th className="dark-border">S.N</th>
-                            <th className="dark-border">Microchip</th>
-                            <th className="dark-border">Neck</th>
-                            <th className="dark-border">Name</th>
-                            {details.noBlood[0].bapat.length > 0 && <th className="dark-border">BAPAT</th>}
-                            {details.noBlood[0].bct.length > 0 && <th className="dark-border">RBT</th>}
-                            {details.noBlood[0].celisa.length > 0 && <th className="dark-border">cElisa</th>}
-                            <th className="dark-border">JUDGEMENT</th>
-                        </tr></thead>
-                    <tbody>
-                        {
-                            details.noBlood.map((item, index) => <tr>
-                                <td className="dark-border" data-label="Name">{index + 1}</td>
-                                <td className="dark-border" data-label="Age">{item.microchip}</td>
-                                <td className="dark-border" data-label="Job">{item.neck}</td>
-                                <td className="dark-border" data-label="Job"></td>
-                                {details.noBlood[0].bapat.length > 0 && <td className="dark-border" data-label="Job">{item.bapat.toUpperCase()}</td>}
-                                {details.noBlood[0].bct.length > 0 && <td className="dark-border" data-label="Job">{item.bct.toUpperCase()}</td>}
-                                {details.noBlood[0].celisa.length > 0 && <td className="dark-border" data-label="Job">{item.celisa.toUpperCase()}</td>}
-                                <td className="dark-border" data-label="Job">{item.judgement.toUpperCase()}</td>
-                            </tr>)
-                        }
-                    </tbody>
-                </table>
-            </>}
+            <HospitalSampleTable
+                heading={<h3 className="right">No Blood: بدون دم</h3>}
+                samples={noBloodSamples}
+                boldJudgement={false}
+            />
 
 
 
@@ -345,25 +223,7 @@ function ReportPdf(props) {
                     <div>يتعلق تقرير الاختبار حصرياً بالعينات التي تم تحليلها، ولا يُسمح بإعادة إنتاجه جزئياً إلا بموافقة خطية من قسم المختبرات.</div>
                 </div>
             </section>
-            <div className="signature-section">
-                <div className="signature-col">
-                    <div className="signature-img-wrap" />
-                    <div className="signature-box">
-                        <p>Laboratory Supervisor</p>
-                        <p>Dr. Maha Khojaly</p>
-                    </div>
-                </div>
-
-                <div className="signature-col">
-                    <div className="signature-img-wrap">
-                        <img src={labManagersign} alt="Laboratory Manager Signature" className="signature-img" />
-                    </div>
-                    <div className="signature-box">
-                        <p>Laboratory Manager</p>
-                        <p>Dr. Shimos Alameen</p>
-                    </div>
-                </div>
-            </div>
+            <ReportSignatureSection />
         </ReportPrintLayout>
     )
 }
